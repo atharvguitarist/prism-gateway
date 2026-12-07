@@ -4,13 +4,13 @@
   PASS  body has choices and usage
   PASS  header x-prism-provider present  (alpha/alpha-small)
   PASS  header x-prism-cache present  (miss)
-  PASS  header x-prism-cost-usd present  (0.0000147)
+  PASS  header x-prism-cost-usd present  (0.0000117)
   PASS  first request is a cache miss  (miss)
 
 [2] Streaming
   PASS  returns 200  (got 200)
   PASS  content-type is text/event-stream  (text/event-stream; charset=utf-8)
-  PASS  received multiple SSE chunks  (22 data lines)
+  PASS  received multiple SSE chunks  (24 data lines)
   PASS  stream ends with [DONE]
 
 [3] Auth
