@@ -36,7 +36,7 @@ Every requirement in the capstone brief (`docs/PRISM_PROBLEM_STATEMENT.md`), map
 | GitHub repository | this repo |
 | Dockerized solution | `Dockerfile` (python 3.12-slim, non-root, healthcheck, single worker), `docker-compose.yml` (alpha, beta, prism + named volume) |
 | Detailed README | `README.md` (quick start, config, API, design decisions, limitations) |
-| Tests | `tests/` — 58 tests, ~3 s, no network |
+| Tests | `tests/` — 96 tests, ~3 s, no network |
 | CI | `.github/workflows/ci.yml` — pytest + routing eval, then builds the compose stack and runs the asserted demo drill against the containers |
 | Demo video (< 5 min) | recorded by the author; follow `python3 scripts/demo.py --pause` |
 
