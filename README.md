@@ -1,12 +1,12 @@
 <p align="center"><img src="docs/images/banner.svg" alt="Prism — LLM gateway and semantic cache" width="100%"></p>
 
 <p align="center">
-  <a href="https://github.com/atharvguitarist/prism-llm-gateway/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/atharvguitarist/prism-llm-gateway/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/atharvguitarist/prism-gateway/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/atharvguitarist/prism-gateway/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python 3.12" src="https://img.shields.io/badge/python-3.12-3776ab?logo=python&logoColor=white">
   <img alt="Starlette" src="https://img.shields.io/badge/Starlette-async-009688">
   <img alt="SQLite WAL" src="https://img.shields.io/badge/SQLite-WAL-003b57?logo=sqlite&logoColor=white">
   <img alt="Docker Compose" src="https://img.shields.io/badge/docker-compose-2496ed?logo=docker&logoColor=white">
-  <img alt="58 tests" src="https://img.shields.io/badge/tests-58%20passing-3ecf8e">
+  <img alt="96 tests" src="https://img.shields.io/badge/tests-96%20passing-3ecf8e">
   <img alt="OpenAI compatible" src="https://img.shields.io/badge/API-OpenAI--compatible-7c6cff">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-lightgrey">
 </p>
@@ -30,7 +30,7 @@
 | Virtual keys · allowlists · monthly budgets · req/min + tokens/min | Per-tenant semantic cache (hits cost **$0**) · true SSE pass-through · `auto` routing to the cheapest capable tier | Timeouts · retry with backoff · ordered failover · never splices a broken stream | Exact nano-USD metering · full request log · usage API · live ops console |
 
 <table align="center"><tr>
-<td align="center"><b>58</b><br><sub>automated tests</sub></td>
+<td align="center"><b>96</b><br><sub>automated tests</sub></td>
 <td align="center"><b>18 / 18</b><br><sub>provided smoke checks</sub></td>
 <td align="center"><b>0</b><br><sub>over-admissions under load</sub></td>
 <td align="center"><b>20 / 20</b><br><sub>routing eval (provided)</sub></td>
@@ -105,7 +105,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    DEV[edit code] --> T[make test<br/>58 tests, 3 s] --> RE[routing eval<br/>provided + held-out]
+    DEV[edit code] --> T[make test<br/>96 tests, 3 s] --> RE[routing eval<br/>provided + held-out]
     RE --> V[scripts/verify.py<br/>fresh state, all checks] --> REP[VERIFICATION_REPORT.md]
     DEV -->|push| CI{{GitHub Actions}}
     CI --> J1[pytest + routing eval]
@@ -283,7 +283,7 @@ prism/
   limiter.py      race-safe sliding-window limiter            pricing.py       exact integer cost math
   store.py        SQLite persistence                          health.py        rolling provider health
   config.py       settings + gateway config                   console/         ops console (static HTML)
-tests/            58 tests: unit + integration (fake provider) + real-socket streaming/concurrency tests
+tests/            96 tests: unit + integration (fake provider) + real-socket streaming/concurrency tests
 scripts/          provided mock/smoke/load scripts + demo.py (10-step demo) + verify.py (report generator)
 ```
 
@@ -345,7 +345,7 @@ Failover sets `x-prism-fallback: true`, and `retries` in the log counts failed u
 ## ✅ Testing and verification
 
 ```bash
-make test                          # 58 tests, ~3 s, no network (fake providers + a real-socket uvicorn for streaming)
+make test                          # 96 tests, ~3 s, no network (fake providers + a real-socket uvicorn for streaming)
 python3 scripts/smoke_test.py --url http://localhost:8080 --key prism-sk-search-1a2b3c --model fast
 python3 scripts/load_test.py  --url http://localhost:8080 --key prism-sk-free-7g8h9i --model fast --requests 30 --concurrency 10 --rpm-limit 10
 python3 -m prism.routing_eval                                      # provided 20-case set
@@ -376,7 +376,7 @@ The tests were checked by mutation: deliberately buffering the stream, sharing t
 - **Default timeouts are mock-sized** (2 s). Real LLMs need a larger `PRISM_UPSTREAM_TIMEOUT_MS`.
 - **Mid-stream failure ends the stream with an error event** (no automatic retry, by design); the partial output is billed only if the provider had already reported usage.
 - **Console auth is just the admin token** typed into the page (polling, no sessions or roles).
-- **Docker:** the `Dockerfile` and `docker-compose.yml` were authored without access to a Docker daemon, so the image build was not run by me. The same commands (`pip install -r requirements.txt`, the same `uvicorn` command, the same mock-provider commands and config) were executed natively and verified; CI (`.github/workflows/ci.yml`) builds the image and runs the demo drill against the compose stack on every push, which is the authoritative check.
+- **Docker:** `.github/workflows/ci.yml` builds the image, brings up the compose stack and runs the asserted demo drill plus the provided smoke and load tests on every push. The same runtime commands and config were also run on a clean tree as a non-root user (health check, smoke test 18/18, load test with zero over-admission).
 
 </details>
 
